@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,24 +39,29 @@
     line-height: 1.7;
 }
 
-
-/* PHOTO GALLERY */
-
 .gallery-section {
     background: var(--cream);
-    padding: 4rem 2rem 6rem;
+    padding: 4rem 2rem 3rem;
 }
 
-.photo-grid {
+.gallery-section h2 {
+    max-width: 1100px;
+    margin: 0 auto 1.5rem;
+    color: var(--brown);
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+}
+
+.photo-grid, .video-grid {
     max-width: 1100px;
     margin: 0 auto;
 
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
 }
 
-.photo-card {
+.photo-card, .video-card {
     overflow: hidden;
     border-radius: 1rem;
     background: var(--warm-white);
@@ -74,17 +80,25 @@
     transform: scale(1.03);
 }
 
-
-/* LAST PHOTO */
-
-.photo-card:last-child {
-    grid-column: 1 / -1;
+.video-card video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    display: block;
+    background: #171717;
 }
 
-.photo-card:last-child img {
-    height: 500px;
+.video-card p {
+    padding: 0.9rem 1rem;
+    margin: 0;
+    color: var(--brown);
+    font-weight: 500;
 }
 
+.video-section {
+    padding-top: 2rem;
+    padding-bottom: 6rem;
+}
 
 /* MOBILE */
 
@@ -95,29 +109,26 @@
     }
 
     .gallery-section {
-        padding: 3rem 1.25rem 4rem;
+        padding: 3rem 1.25rem 2rem;
     }
 
-    .photo-grid {
+    .photo-grid, .video-grid {
         grid-template-columns: 1fr;
     }
 
-    .photo-card:last-child {
-        grid-column: auto;
+    .photo-card img {
+        height: 300px;
     }
 
-    .photo-card img,
-    .photo-card:last-child img {
-        height: 300px;
+    .video-section {
+        padding-bottom: 4rem;
     }
 }
 
 </style>
 </head>
 
-
 <body>
-
 
 <!-- NAVIGATION -->
 
@@ -176,36 +187,110 @@
 </section>
 
 
-<!-- PHOTOS -->
+<!-- PHOTO GALLERY -->
 
 <section class="gallery-section">
+
+    <h2>Moments from our classrooms</h2>
 
     <div class="photo-grid">
 
         <div class="photo-card">
-            <img src="1.jpeg" alt="EmpowerED teaching session">
+            <img src="1.jpeg" alt="EmpowerED teaching session" loading="lazy">
         </div>
 
         <div class="photo-card">
-            <img src="2.jpeg" alt="EmpowerED classroom session">
+            <img src="2.jpeg" alt="EmpowerED classroom session" loading="lazy">
         </div>
 
         <div class="photo-card">
-            <img src="3.jpg" alt="EmpowerED students during a lesson">
+            <img src="3.jpg" alt="EmpowerED students during a lesson" loading="lazy">
         </div>
 
         <div class="photo-card">
-            <img src="4.jpg" alt="EmpowerED teaching activity">
+            <img src="4.jpg" alt="EmpowerED teaching activity" loading="lazy">
         </div>
 
         <div class="photo-card">
-            <img src="5.jpg" alt="EmpowerED classroom workshop">
+            <img src="5.jpg" alt="EmpowerED classroom workshop" loading="lazy">
+        </div>
+
+        <div class="photo-card">
+            <img src="6.jpeg" alt="EmpowerED team with students outside the school" loading="lazy">
+        </div>
+
+        <div class="photo-card">
+            <img src="7.jpeg" alt="Students attending an English lesson" loading="lazy">
+        </div>
+
+        <div class="photo-card">
+            <img src="8.jpeg" alt="Student practising English at the classroom board" loading="lazy">
+        </div>
+
+        <div class="photo-card">
+            <img src="9.jpeg" alt="EmpowerED team discussion" loading="lazy">
+        </div>
+
+        <div class="photo-card">
+            <img src="10.jpeg" alt="EmpowerED students gathered outside their school" loading="lazy">
+        </div>
+
+        <div class="photo-card">
+            <img src="11.jpeg" alt="Classroom learning session" loading="lazy">
+        </div>
+
+        <div class="photo-card">
+            <img src="12.jpeg" alt="Students and educators working together" loading="lazy">
         </div>
 
     </div>
 
 </section>
 
+
+<!-- VIDEO GALLERY -->
+
+<section class="gallery-section video-section">
+
+    <h2>Videos from our sessions</h2>
+
+    <div class="video-grid">
+
+        <div class="video-card">
+
+            <video controls playsinline preload="metadata">
+
+                <source src="1.mp4" type="video/mp4">
+
+                Your browser does not support the video tag.
+
+            </video>
+
+            <p>EmpowerED in action</p>
+
+        </div>
+
+
+        <div class="video-card">
+
+            <video controls playsinline preload="metadata">
+
+                <source src="2.mp4" type="video/mp4">
+
+                Your browser does not support the video tag.
+
+            </video>
+
+            <p>Learning and teaching moments</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
 
 <footer>
 
